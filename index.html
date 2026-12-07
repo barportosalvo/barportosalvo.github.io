@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bar Porto Salvo Cafè — Pasticceria e Gelateria a Melito di Porto Salvo</title>
+<meta name="description" content="Paste, cornetti e gelato di produzione propria a Melito di Porto Salvo. Ordini per feste ed eventi: 338 735 5765.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0E2A47;--cream:#FFF6EC;--coral:#FF6B4A;--sun:#F7C948;--mint:#B9E4C9;--ink2:#3D5268;--rust:#C2410C}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--navy);overflow:hidden}
+a{color:inherit}
+.serif{font-family:Fraunces,Georgia,serif}
+.snap{height:100vh;height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+section{min-height:100vh;min-height:100dvh;scroll-snap-align:start;position:relative;overflow:hidden;padding:56px clamp(20px,5vw,72px);display:flex}
+.wrap{width:100%;max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.eyebrow{margin:0;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.h2{margin:0;font-family:Fraunces,Georgia,serif;font-size:clamp(40px,6vw,80px);line-height:.98;font-weight:800;letter-spacing:-.03em}
+.circle{position:absolute;border-radius:50%}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.f1{animation:floaty 6s ease-in-out infinite}.f2{animation:floaty 7.5s ease-in-out infinite 1s}.bob{animation:bob 1.8s ease-in-out infinite}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.f1,.f2,.bob{animation:none}.snap{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+/* hero */
+#home{background:var(--navy);color:var(--cream);flex-direction:column;padding-top:28px;padding-bottom:28px}
+.top{position:relative;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;z-index:2}
+.logo{font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:800}
+.hero{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px;max-width:820px;padding:48px 0;z-index:2}
+.pill{align-self:flex-start;padding:8px 16px;border-radius:999px;background:rgba(255,246,236,.12);font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin:0}
+h1{margin:0;font-family:Fraunces,Georgia,serif;font-size:clamp(48px,8vw,104px);line-height:.95;font-weight:800;letter-spacing:-.03em}
+.scroll{position:relative;z-index:2;align-self:center;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+/* products */
+#prodotti{background:var(--cream);align-items:center}
+.row{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.tabs{display:flex;flex-wrap:wrap;gap:10px}
+.tab{min-height:44px;padding:0 20px;border-radius:999px;font:600 16px Inter,system-ui,sans-serif;cursor:pointer;border:2px solid var(--navy);background:transparent;color:var(--navy);transition:all .2s}
+.tab[aria-selected="true"]{background:var(--navy);color:var(--cream)}
+.card{background:#fff;border-radius:28px;padding:32px;box-shadow:0 18px 40px rgba(14,42,71,.1);display:flex;flex-direction:column;gap:12px;min-height:170px}
+.photo{width:min(100%,400px);aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px;font-size:15px;font-weight:600;background-size:cover;background-position:center;transition:background-color .35s;box-shadow:0 24px 60px rgba(14,42,71,.18)}
+/* events */
+#eventi{background:var(--coral);align-items:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.step{background:var(--cream);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:8px}
+.step b{font-family:Fraunces,Georgia,serif;font-size:44px;font-weight:800;color:var(--rust);line-height:1}
+.step h3{margin:0;font-size:20px}.step p{margin:0;color:var(--ink2)}
+/* where */
+#dove{background:var(--mint);flex-direction:column;padding-bottom:28px}
+.hours{background:var(--navy);color:var(--cream);border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.hours div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,246,236,.2);padding-bottom:12px}
+.hours div:last-child{border:0;padding:0}
+.hours span:last-child{color:var(--sun)}
+footer{width:100%;max-width:1180px;margin:32px auto 0;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:14px}
+/* dots */
+.dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;z-index:10}
+.dots a{width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.dots span{display:block;width:10px;height:10px;border-radius:999px;background:rgba(14,42,71,.35);transition:all .25s}
+.dots a.on span{height:28px;background:var(--navy)}
+.dots.dark span{background:rgba(255,246,236,.5)}.dots.dark a.on span{background:var(--sun)}
+@media (max-width:640px){.dots{right:2px}section{padding-right:44px}}
+</style>
+</head>
+<body>
+<div class="snap" id="snap">
+
+<section id="home">
+<div class="circle f1" aria-hidden="true" style="width:520px;height:520px;background:var(--coral);right:-140px;top:-120px"></div>
+<div class="circle f2" aria-hidden="true" style="width:220px;height:220px;background:var(--sun);right:22%;bottom:-60px"></div>
+<div class="circle f2" aria-hidden="true" style="width:90px;height:90px;border:3px solid var(--mint);left:46%;top:18%"></div>
+<header class="top">
+<span class="logo">Porto Salvo <i style="color:var(--sun)">Cafè</i></span>
+<a class="btn" href="tel:+393387355765" style="min-height:44px;padding:0 20px;background:var(--cream);color:var(--navy);font-size:15px">Chiama ora</a>
+</header>
+<div class="hero">
+<p class="pill">Pasticceria · Gelateria · Bar — Melito di Porto Salvo</p>
+<h1>Il mondo è una torta <i style="color:var(--sun)">piena di dolcezza.</i></h1>
+<p style="margin:0;font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:560px;color:#D8E2EC">Paste, cornetti e gelato di produzione propria, fatti ogni giorno nel nostro laboratorio.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a class="btn" href="#prodotti" style="background:var(--coral);color:var(--navy)">Scopri i nostri dolci</a>
+<a class="btn" href="#eventi" style="border:2px solid var(--cream);color:var(--cream)">Ordina per un evento</a>
+</div>
+<p style="margin:0;font-size:15px;color:#D8E2EC"><span style="color:var(--sun)">★★★★★</span>  Consigliato dal 100% su Facebook · 26 recensioni</p>
+</div>
+<a class="scroll bob" href="#prodotti">Scorri
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+</section>
+
+<section id="prodotti">
+<div class="wrap row">
+<div class="reveal" style="flex:999 1 420px;min-width:0;display:flex;flex-direction:column;gap:22px">
+<p class="eyebrow" style="color:var(--rust)">Fatto da noi, ogni giorno</p>
+<h2 class="h2" style="font-size:clamp(38px,5vw,64px)">Cosa ti va oggi?</h2>
+<div class="tabs" role="tablist" aria-label="Prodotti" id="tabs"></div>
+<div class="card" role="tabpanel" aria-live="polite">
+<h3 class="serif" id="pTitle" style="margin:0;font-size:30px;font-weight:800"></h3>
+<p id="pText" style="margin:0;font-size:18px;line-height:1.6;color:var(--ink2)"></p>
+</div>
+</div>
+<div class="reveal" style="flex:1 1 340px;min-width:0;display:flex;justify-content:center">
+<div class="photo" id="pPhoto"></div>
+</div>
+</div>
+</section>
+
+<section id="eventi">
+<div class="circle" aria-hidden="true" style="width:640px;height:640px;border:60px solid rgba(255,246,236,.18);left:-260px;bottom:-300px"></div>
+<div class="wrap reveal" style="position:relative;display:flex;flex-direction:column;gap:36px;align-self:center">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:760px">
+<p class="eyebrow">Compleanni · Battesimi · Feste · Ufficio</p>
+<h2 class="h2">Le nostre paste, <i style="color:var(--cream)">per ogni occasione.</i></h2>
+<p style="margin:0;font-size:19px;line-height:1.55;max-width:620px">Vassoi di paste, dolci e torte per le tue feste: preparati da noi, freschi.</p>
+</div>
+<div class="steps">
+<div class="step"><b>1</b><h3>Chiamaci</h3><p>Dicci l’occasione, quante persone siete e cosa ti serve.</p></div>
+<div class="step"><b>2</b><h3>Scegli i dolci</h3><p>Paste assortite, torta o entrambe: ti consigliamo noi.</p></div>
+<div class="step"><b>3</b><h3>Ritira in negozio</h3><p>Pronti e freschi nel giorno che hai scelto.</p></div>
+</div>
+<a class="btn" href="tel:+393387355765" style="align-self:flex-start;min-height:60px;padding:0 32px;background:var(--navy);color:var(--cream);font-size:19px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+338 735 5765</a>
+</div>
+</section>
+
+<section id="dove">
+<div class="wrap row reveal" style="flex:1;gap:24px">
+<div style="flex:999 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<h2 class="h2">Passa a <i>trovarci.</i></h2>
+<p style="margin:0;font-size:22px;line-height:1.5">Via Porto Salvo 19<br>Melito di Porto Salvo (RC)</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Porto+Salvo+19+Melito+di+Porto+Salvo" target="_blank" rel="noopener" style="background:var(--navy);color:var(--cream)">Apri in Google Maps</a>
+<a class="btn" href="tel:+393387355765" style="border:2px solid var(--navy)">338 735 5765</a>
+</div>
+</div>
+<div class="hours" style="flex:1 1 320px;min-width:0">
+<h3 class="serif" style="margin:0;font-size:28px;font-weight:800">Orari</h3>
+<div><span>Lunedì</span><span>[ORARIO]</span></div>
+<div><span>Martedì – Sabato</span><span>[ORARIO]</span></div>
+<div><span>Domenica</span><span>[ORARIO]</span></div>
+</div>
+</div>
+<footer>
+<span>© 2026 Bar Porto Salvo Cafè</span>
+<span>Sito realizzato da [IL TUO NOME]</span>
+</footer>
+</section>
+
+</div>
+
+<nav class="dots dark" id="dots" aria-label="Sezioni">
+<a href="#home" aria-label="Inizio" class="on"><span></span></a>
+<a href="#prodotti" aria-label="Prodotti"><span></span></a>
+<a href="#eventi" aria-label="Ordini per eventi"><span></span></a>
+<a href="#dove" aria-label="Dove siamo"><span></span></a>
+</nav>
+
+<script>
+// To use real photos: put the file next to index.html and set img: 'foto/paste.jpg'
+var items = [
+  {label:'Paste', title:'Paste fresche', text:'Paste e pasticcini fatti ogni giorno nel nostro laboratorio. Da gustare al banco o da portare via in vassoio.', photo:'vetrina delle paste', bg:'#F7C948', img:''},
+  {label:'Colazione', title:'Cornetti e colazione', text:'Cornetti appena sfornati, caffè e cappuccino: la colazione giusta per iniziare la giornata.', photo:'caffè e cornetto', bg:'#D8E2EC', img:''},
+  {label:'Gelato', title:'Gelateria', text:'Gelato artigianale di produzione propria, per una pausa fresca a ogni ora.', photo:'coppa di gelato', bg:'#B9E4C9', img:''},
+  {label:'Torte', title:'Torte', text:'Torte per compleanni e feste, su ordinazione. Chiamaci e la prepariamo per te.', photo:'torta', bg:'#FF6B4A', img:''}
+];
+var tabsEl = document.getElementById('tabs');
+function show(i){
+  var it = items[i];
+  document.getElementById('pTitle').textContent = it.title;
+  document.getElementById('pText').textContent = it.text;
+  var ph = document.getElementById('pPhoto');
+  ph.style.backgroundColor = it.bg;
+  ph.style.backgroundImage = it.img ? 'url(' + it.img + ')' : '';
+  ph.textContent = it.img ? '' : '[FOTO — ' + it.photo + ']';
+  ph.setAttribute('role', 'img'); ph.setAttribute('aria-label', it.photo);
+  Array.prototype.forEach.call(tabsEl.children, function(b, j){ b.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+}
+items.forEach(function(it, i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'tab'; b.setAttribute('role', 'tab'); b.textContent = it.label;
+  b.addEventListener('click', function(){ show(i); });
+  tabsEl.appendChild(b);
+});
+show(0);
+
+var snap = document.getElementById('snap');
+var dots = document.getElementById('dots');
+var links = dots.querySelectorAll('a');
+var secs = document.querySelectorAll('section');
+snap.addEventListener('scroll', function(){
+  var s = Math.round(snap.scrollTop / snap.clientHeight);
+  s = Math.max(0, Math.min(secs.length - 1, s));
+  links.forEach(function(a, j){ a.classList.toggle('on', j === s); });
+  dots.classList.toggle('dark', s === 0);
+}, {passive:true});
+
+var io = new IntersectionObserver(function(es){
+  es.forEach(function(e){ if (e.isIntersecting) e.target.classList.add('in'); });
+}, {root: snap, threshold: 0.2});
+document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
