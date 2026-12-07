@@ -23,6 +23,11 @@ section{min-height:100vh;min-height:100dvh;scroll-snap-align:start;position:rela
 .eyebrow{margin:0;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .h2{margin:0;font-family:Fraunces,Georgia,serif;font-size:clamp(40px,6vw,80px);line-height:.98;font-weight:800;letter-spacing:-.03em}
 .circle{position:absolute;border-radius:50%}
+.heroimg{width:min(46vw,560px);aspect-ratio:1;right:-4vw;top:50%;margin-top:calc(min(46vw,560px)/-2);background:var(--coral) url(img/hero.jpg) center/cover;border:14px solid var(--coral);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+@media (max-width:900px){.heroimg{width:300px;margin-top:0;top:auto;bottom:40px;right:-90px;opacity:.35}}
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 20px}
+.gal img{flex:0 0 auto;width:clamp(220px,26vw,320px);aspect-ratio:4/5;object-fit:cover;border-radius:24px;scroll-snap-align:start;box-shadow:0 16px 40px rgba(14,42,71,.18);transition:transform .3s}
+.gal img:hover{transform:translateY(-6px) rotate(-1deg)}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
 .f1{animation:floaty 6s ease-in-out infinite}.f2{animation:floaty 7.5s ease-in-out infinite 1s}.bob{animation:bob 1.8s ease-in-out infinite}
@@ -44,7 +49,7 @@ h1{margin:0;font-family:Fraunces,Georgia,serif;font-size:clamp(48px,8vw,104px);l
 .tab{min-height:44px;padding:0 20px;border-radius:999px;font:600 16px Inter,system-ui,sans-serif;cursor:pointer;border:2px solid var(--navy);background:transparent;color:var(--navy);transition:all .2s}
 .tab[aria-selected="true"]{background:var(--navy);color:var(--cream)}
 .card{background:#fff;border-radius:28px;padding:32px;box-shadow:0 18px 40px rgba(14,42,71,.1);display:flex;flex-direction:column;gap:12px;min-height:170px}
-.photo{width:min(100%,400px);aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px;font-size:15px;font-weight:600;background-size:cover;background-position:center;transition:background-color .35s;box-shadow:0 24px 60px rgba(14,42,71,.18)}
+.photo{width:min(100%,400px);aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px;font-family:Fraunces,Georgia,serif;font-size:36px;font-style:italic;font-weight:800;background-size:cover;background-position:center;transition:background-color .35s;box-shadow:0 24px 60px rgba(14,42,71,.18)}
 /* events */
 #eventi{background:var(--coral);align-items:center}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
@@ -71,7 +76,7 @@ footer{width:100%;max-width:1180px;margin:32px auto 0;display:flex;flex-wrap:wra
 <div class="snap" id="snap">
 
 <section id="home">
-<div class="circle f1" aria-hidden="true" style="width:520px;height:520px;background:var(--coral);right:-140px;top:-120px"></div>
+<div class="circle f1 heroimg" aria-hidden="true"></div>
 <div class="circle f2" aria-hidden="true" style="width:220px;height:220px;background:var(--sun);right:22%;bottom:-60px"></div>
 <div class="circle f2" aria-hidden="true" style="width:90px;height:90px;border:3px solid var(--mint);left:46%;top:18%"></div>
 <header class="top">
@@ -109,6 +114,26 @@ footer{width:100%;max-width:1180px;margin:32px auto 0;display:flex;flex-wrap:wra
 </div>
 </section>
 
+<section id="creazioni" style="background:#FFFFFF;align-items:center">
+<div class="wrap reveal" style="display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p class="eyebrow" style="color:var(--rust)">Dal nostro laboratorio</p>
+<h2 class="h2">Le nostre <i style="color:var(--rust)">creazioni.</i></h2>
+</div>
+<p style="margin:0;color:var(--ink2);font-size:16px">Scorri per vederne altre →</p>
+</div>
+<div class="gal">
+<img src="img/g1.jpg" alt="Torta con fiori gialli per un 40° compleanno" loading="lazy">
+<img src="img/g3.jpg" alt="Torta a due piani con rose" loading="lazy">
+<img src="img/g2.jpg" alt="Torta gialla decorata con margherite" loading="lazy">
+<img src="img/g4.jpg" alt="Torta di compleanno con fiori e cioccolato" loading="lazy">
+<img src="img/g5.jpg" alt="Torta a tre piani bianca e verde per un 50° anniversario" loading="lazy">
+<img src="img/torte.jpg" alt="Torta a tre piani con fiori rosa e oro" loading="lazy">
+</div>
+</div>
+</section>
+
 <section id="eventi">
 <div class="circle" aria-hidden="true" style="width:640px;height:640px;border:60px solid rgba(255,246,236,.18);left:-260px;bottom:-300px"></div>
 <div class="wrap reveal" style="position:relative;display:flex;flex-direction:column;gap:36px;align-self:center">
@@ -140,14 +165,13 @@ footer{width:100%;max-width:1180px;margin:32px auto 0;display:flex;flex-wrap:wra
 </div>
 <div class="hours" style="flex:1 1 320px;min-width:0">
 <h3 class="serif" style="margin:0;font-size:28px;font-weight:800">Orari</h3>
-<div><span>Lunedì</span><span>[ORARIO]</span></div>
-<div><span>Martedì – Sabato</span><span>[ORARIO]</span></div>
-<div><span>Domenica</span><span>[ORARIO]</span></div>
+<div><span>Lunedì</span><span>Chiuso</span></div>
+<div><span>Martedì – Sabato</span><span>06:15 – 20:30</span></div>
+<div><span>Domenica</span><span>06:15 – 20:15</span></div>
 </div>
 </div>
 <footer>
 <span>© 2026 Bar Porto Salvo Cafè</span>
-<span>Sito realizzato da [IL TUO NOME]</span>
 </footer>
 </section>
 
@@ -156,6 +180,7 @@ footer{width:100%;max-width:1180px;margin:32px auto 0;display:flex;flex-wrap:wra
 <nav class="dots dark" id="dots" aria-label="Sezioni">
 <a href="#home" aria-label="Inizio" class="on"><span></span></a>
 <a href="#prodotti" aria-label="Prodotti"><span></span></a>
+<a href="#creazioni" aria-label="Le nostre creazioni"><span></span></a>
 <a href="#eventi" aria-label="Ordini per eventi"><span></span></a>
 <a href="#dove" aria-label="Dove siamo"><span></span></a>
 </nav>
@@ -163,10 +188,10 @@ footer{width:100%;max-width:1180px;margin:32px auto 0;display:flex;flex-wrap:wra
 <script>
 // To use real photos: put the file next to index.html and set img: 'foto/paste.jpg'
 var items = [
-  {label:'Paste', title:'Paste fresche', text:'Paste e pasticcini fatti ogni giorno nel nostro laboratorio. Da gustare al banco o da portare via in vassoio.', photo:'vetrina delle paste', bg:'#F7C948', img:''},
-  {label:'Colazione', title:'Cornetti e colazione', text:'Cornetti appena sfornati, caffè e cappuccino: la colazione giusta per iniziare la giornata.', photo:'caffè e cornetto', bg:'#D8E2EC', img:''},
-  {label:'Gelato', title:'Gelateria', text:'Gelato artigianale di produzione propria, per una pausa fresca a ogni ora.', photo:'coppa di gelato', bg:'#B9E4C9', img:''},
-  {label:'Torte', title:'Torte', text:'Torte per compleanni e feste, su ordinazione. Chiamaci e la prepariamo per te.', photo:'torta', bg:'#FF6B4A', img:''}
+  {label:'Paste', title:'Paste fresche', text:'Paste e pasticcini fatti ogni giorno nel nostro laboratorio. Da gustare al banco o da portare via in vassoio.', photo:'Dolci della nostra pasticceria', bg:'#F7C948', img:'img/paste.jpg'},
+  {label:'Colazione', title:'Cornetti e colazione', text:'Cornetti appena sfornati, caffè e cappuccino: la colazione giusta per iniziare la giornata.', photo:'Insegna del Porto Salvo Cafè', bg:'#D8E2EC', img:'img/logo.jpg'},
+  {label:'Gelato', title:'Gelateria', text:'Gelato artigianale di produzione propria, per una pausa fresca a ogni ora.', photo:'Gelato artigianale', bg:'#B9E4C9', img:''},
+  {label:'Torte', title:'Torte', text:'Torte per compleanni e feste, su ordinazione. Chiamaci e la prepariamo per te.', photo:'Torta a tre piani con fiori', bg:'#FF6B4A', img:'img/torte.jpg'}
 ];
 var tabsEl = document.getElementById('tabs');
 function show(i){
@@ -176,7 +201,7 @@ function show(i){
   var ph = document.getElementById('pPhoto');
   ph.style.backgroundColor = it.bg;
   ph.style.backgroundImage = it.img ? 'url(' + it.img + ')' : '';
-  ph.textContent = it.img ? '' : '[FOTO — ' + it.photo + ']';
+  ph.textContent = it.img ? '' : it.photo;
   ph.setAttribute('role', 'img'); ph.setAttribute('aria-label', it.photo);
   Array.prototype.forEach.call(tabsEl.children, function(b, j){ b.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
 }
